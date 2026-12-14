@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Динамічна таблиця API (jQuery) — ЛР7 Бонус</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Динамічна таблиця персонажів (API lab.vntu.org)</h1>
+        <nav>
+            <ul class="nav-menu">
+                <li><a class="menu-link" href="index.php">Головна</a></li>
+                <li><a class="menu-link" href="jokes.html">Жарти (AJAX)</a></li>
+                <li><a class="menu-link" href="survey_ajax.php">Анкета AJAX</a></li>
+                <li><a class="menu-link" href="table_api.html">Таблиця API (Бонус)</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+            <button type="button" onclick="fetchApiData()" style="padding: 10px 16px; background: #ffcc00; color: #000; font-weight: bold; border: none; border-radius: 5px; cursor: pointer;">Оновити дані таблиці</button>
+            <button type="button" onclick="sortByField('name')" style="padding: 10px 16px; background: #444; color: #fff; border: 1px solid #ffcc00; border-radius: 5px; cursor: pointer;">Сортувати за іменем (name)</button>
+            <button type="button" onclick="sortByField('affiliation')" style="padding: 10px 16px; background: #444; color: #fff; border: 1px solid #ffcc00; border-radius: 5px; cursor: pointer;">Сортувати за фракцією (affiliation)</button>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr><th>Ім’я (name)</th><th>Фракція (affiliation)</th><th>Додатково</th></tr>
+            </thead>
+            <tbody id="api-table-body">
+                <tr><td colspan="3">Завантаження даних...</td></tr>
+            </tbody>
+        </table>
+    </main>
+    <script>
+        let apiRecords = [];
+
+        function renderTable(list) {
+            const tbody = $('#api-table-body');
+            tbody.empty();
+            $.each(list, function(_, item) {
+                const name = item.name || '-';
+                const aff = item.affiliation || '-';
+                const extra = item.planet || item.species || item.status || '-';
+                tbody.append('<tr><td>' + $('<div>').text(name).html() + '</td><td>' + $('<div>').text(aff).html() + '</td><td>' + $('<div>').text(extra).html() + '</td></tr>');
+            });
+        }
+
+        function fetchApiData() {
+            $.ajax({
+                url: 'http://lab.vntu.org/api-server/lab7.php',
+                dataType: 'json',
+                success: function(data) {
+                    apiRecords = Array.isArray(data) ? data : (data.results || []);
+                    renderTable(apiRecords);
+                },
+                error: function() {
+                    $('#api-table-body').html('<tr><td colspan="3">Не вдалося завантажити дані з http://lab.vntu.org/api-server/lab7.php</td></tr>');
+                }
+            });
+        }
+
+        function sortByField(field) {
+            apiRecords.sort(function(a, b) {
+                const valA = (a[field] || '').toString().toLowerCase();
+                const valB = (b[field] || '').toString().toLowerCase();
+                return valA.localeCompare(valB, 'uk');
+            });
+            renderTable(apiRecords);
+        }
+
+        $(document).ready(fetchApiData);
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>S.T.A.L.K.E.R. 2 — Міні-гра «Збирач артефактів» (ЛР5 Бонус)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .game-field {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background: #121712;
+            border: 2px solid #ffcc00;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .target-artifact {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #b5ff9e 0%, #19c37d 70%, #0a5c36 100%);
+            box-shadow: 0 0 16px #19c37d;
+            cursor: pointer;
+            display: none;
+        }
+        .game-btn {
+            padding: 10px 20px;
+            background: #ffcc00;
+            color: #000000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <h1>Міні-гра: «Збирач артефактів у Зоні»</h1>
+        <nav>
+            <ul class="nav-menu">
+                <li><a class="menu-link" href="index.html">Головна</a></li>
+                <li><a class="menu-link" href="animation.html">Анімація JS</a></li>
+                <li><a class="menu-link" href="minigame.html">Міні-гра</a></li>
+                <li><a class="menu-link" href="mutants.html">Мутанти</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <p>Натискай на зелений артефакт «Душа», поки не сплив час (20 секунд)!</p>
+        <button class="game-btn" type="button" onclick="startGame()">Почати гру</button>
+        <p id="game-stats">Очки: 0 | Час: 20 с</p>
+        <div class="game-field" id="field">
+            <div class="target-artifact" id="artifact" onclick="collectArtifact()"></div>
+        </div>
+    </main>
+    <script>
+        let score = 0, timeLeft = 20, timerId = null;
+
+        function moveArtifact() {
+            const field = document.getElementById('field');
+            const art = document.getElementById('artifact');
+            const x = Math.floor(Math.random() * (field.clientWidth - 52));
+            const y = Math.floor(Math.random() * (field.clientHeight - 52));
+            art.style.left = x + 'px';
+            art.style.top = y + 'px';
+        }
+
+        function startGame() {
+            clearInterval(timerId);
+            score = 0; timeLeft = 20;
+            document.getElementById('artifact').style.display = 'block';
+            moveArtifact();
+            updateStats();
+            timerId = setInterval(function() {
+                timeLeft--;
+                updateStats();
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    document.getElementById('artifact').style.display = 'none';
+                    alert('Рейд завершено! Зібрано артефактів: ' + score);
+                }
+            }, 1000);
+        }
+
+        function collectArtifact() {
+            if (timeLeft > 0) {
+                score++;
+                moveArtifact();
+                updateStats();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('game-stats').textContent =
+                'Очки: ' + score + ' | Час: ' + timeLeft + ' с';
+        }
+    </script>
+</body>
+</html>

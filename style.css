@@ -1,0 +1,205 @@
+/* Базові налаштування сторінки */
+body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2 {
+    color: #ffcc00;
+}
+
+main {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 1. Клас для шапки сайту */
+.site-header {
+    background-color: #2b2b2b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #ffcc00;
+}
+
+/* 2. Клас для списку меню (Бонусне завдання: прибрати маркери, горизонтальне розташування) */
+.nav-menu {
+    list-style-type: none; 
+    margin: 0;
+    padding: 0;
+    display: flex; 
+    justify-content: center;
+    gap: 15px;
+}
+
+/* 3. Клас для посилань-кнопок у меню */
+.menu-link {
+    display: block;
+    padding: 10px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #444444;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+/* Реакція на наведення та натискання (Бонусне завдання) */
+.menu-link:hover {
+    background-color: #ffcc00; 
+    color: #000000;
+}
+
+.menu-link:active {
+    background-color: #ccaa00; 
+}
+
+/* 4. Клас для підвалу сайту */
+.site-footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2b2b2b;
+    margin-top: 20px;
+    border-top: 1px solid #ffcc00;
+    color: #888888;
+}
+
+/* 5. Клас для таблиці (використовується у файлах mutants.html та events.html) */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.data-table th, .data-table td {
+    border: 1px solid #555555;
+    padding: 10px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #333333;
+    color: #ffcc00;
+}
+
+
+/* --- Доповнення для лабораторних робіт 5-8 --- */
+body.light-theme {
+    background-color: #f4f4ef;
+    color: #1a1a1a;
+}
+body.light-theme .site-header,
+body.light-theme .site-footer {
+    background-color: #e4e4dc;
+    color: #1a1a1a;
+}
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3 {
+    color: #b45309;
+}
+body.light-theme .menu-link {
+    background-color: #d1d1c7;
+    color: #1a1a1a;
+}
+body.light-theme .menu-link:hover {
+    background-color: #ffcc00;
+    color: #000000;
+}
+body.light-theme .card-box {
+    background-color: #ffffff;
+    border-color: #cccccc;
+}
+body.light-theme .comment-item {
+    background-color: #f0f0ea;
+}
+
+.top-utility-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    background-color: #111111;
+    color: #e0e0e0;
+    font-size: 14px;
+    border-bottom: 1px solid #333333;
+}
+body.light-theme .top-utility-bar {
+    background-color: #d6d6cc;
+    color: #1a1a1a;
+}
+
+.btn-action {
+    background-color: #ffcc00;
+    color: #000000;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 6px;
+    margin-top: 6px;
+}
+.btn-action:hover {
+    background-color: #e6b800;
+}
+.btn-secondary {
+    background-color: #444444;
+    color: #ffffff;
+}
+.btn-secondary:hover {
+    background-color: #666666;
+}
+
+.card-box {
+    background-color: #242424;
+    border: 1px solid #444444;
+    border-left: 4px solid #ffcc00;
+    border-radius: 6px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.rad-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    background-color: #166534;
+    color: #ffffff;
+}
+.rad-badge.warn { background-color: #b45309; }
+.rad-badge.danger { background-color: #991b1b; }
+
+.comment-form input[type="text"],
+.comment-form input[type="password"],
+.comment-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 12px 0;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+body.light-theme .comment-form input[type="text"],
+body.light-theme .comment-form input[type="password"],
+body.light-theme .comment-form textarea {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #cccccc;
+}
+
+.comment-item {
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border-left: 3px solid #ffcc00;
+    background-color: #1a1a1a;
+}
